@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPARK 2026-27 | Society Sports Fest Results</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --yellow: #f59e0b;
+      --yellow-bg: rgba(245, 158, 11, 0.14);
+      --gold: #fbbf24;
+      --silver: #cbd5e1;
+      --bronze: #d97706;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    .brand h1 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kpi {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .kpi .val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .kpi .lbl {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* House Standings Grid */
+    .houses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .house-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .house-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .house-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+
+    .house-card.RED::before { background: var(--red); }
+    .house-card.BLUE::before { background: var(--blue); }
+    .house-card.GREEN::before { background: var(--green); }
+    .house-card.YELLOW::before { background: var(--yellow); }
+
+    .house-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .house-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .rank-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .house-total {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .house-total span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    .medal-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .m-pill {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 7px 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .m-pill small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-g { background: var(--gold); }
+    .bar-s { background: var(--silver); }
+    .bar-b { background: var(--bronze); }
+
+    /* Sport Matrix Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    th {
+      background: rgba(30, 41, 59, 0.8);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .gsb-sub {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-left: 4px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .dot.RED { background: var(--red); }
+    .dot.BLUE { background: var(--blue); }
+    .dot.GREEN { background: var(--green); }
+    .dot.YELLOW { background: var(--yellow); }
+
+    /* Explorer Controls */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    select.filter-select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pill:hover { color: var(--text); border-color: #64748b; }
+    .pill.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .pill.house-RED.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .pill.house-BLUE.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .pill.house-GREEN.active { background: var(--green); border-color: var(--green); color: #052e16; }
+    .pill.house-YELLOW.active { background: var(--yellow); border-color: var(--yellow); color: #451a03; }
+
+    .results-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Event Cards */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 14px;
+    }
+
+    .event-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      padding-bottom: 10px;
+    }
+
+    .event-sport {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .event-cat {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .event-type {
+      font-size: 0.72rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .podium-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .podium-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    .medal-icon {
+      font-size: 1.05rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .winner-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .winner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .house-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .house-badge.RED { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .house-badge.BLUE { background: var(--blue-bg); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+    .house-badge.GREEN { background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .house-badge.YELLOW { background: var(--yellow-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+
+    .winner-name {
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .winner-apt {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .events-grid { grid-template-columns: 1fr; }
+      header { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>SPARK 2026-27 Sports Fest</h1>
+        <p>Official Society Results, Medal Standings &amp; Event Winners</p>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi"><div class="val">4</div><div class="lbl">Houses</div></div>
+        <div class="kpi"><div class="val">12</div><div class="lbl">Sports</div></div>
+        <div class="kpi"><div class="val">126</div><div class="lbl">Events</div></div>
+        <div class="kpi"><div class="val">371</div><div class="lbl">Medals</div></div>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2>🏆 Overall House Standings</h2>
+      <div class="toggle-group" role="group" aria-label="Sort houses by">
+        <button class="toggle-btn active" id="sortTotalBtn" onclick="setHouseSort('total')">Rank by Total Medals</button>
+        <button class="toggle-btn" id="sortGoldBtn" onclick="setHouseSort('gold')">Rank by Gold Medals</button>
+      </div>
+    </div>
+    <div class="houses-grid" id="housesGrid"></div>
+
+    <div class="section-head">
+      <h2>📊 Sport-by-Sport Medal Matrix</h2>
+      <span style="font-size:0.8rem;color:var(--muted);">Click any sport row to filter events</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sport</th>
+            <th><span class="dot RED"></span>RED</th>
+            <th><span class="dot BLUE"></span>BLUE</th>
+            <th><span class="dot GREEN"></span>GREEN</th>
+            <th><span class="dot YELLOW"></span>YELLOW</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section-head" id="explorerSection">
+      <h2>🏅 Event Results Explorer</h2>
+    </div>
+
+    <div class="controls">
+      <div class="controls-top">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search player, team, apartment # (e.g. E703), or category..." />
+        </div>
+        <select class="filter-select" id="typeSelect">
+          <option value="ALL">All Event Types</option>
+          <option value="Singles">Singles</option>
+          <option value="Doubles">Doubles</option>
+          <option value="Individual">Individual</option>
+          <option value="Relay">Relay</option>
+          <option value="Team">Team</option>
+        </select>
+        <button class="pill" onclick="resetFilters()">Reset Filters</button>
+      </div>
+      <div class="pills-row" id="sportPills"></div>
+      <div class="pills-row" id="housePills"></div>
+    </div>
+
+    <div class="results-meta">
+      <span id="resultsCount">Showing 126 events</span>
+    </div>
+
+    <div class="events-grid" id="eventsGrid"></div>
+
+    <footer>
+      SPARK 2026-27 Society Sports Fest &bull; Self-Contained Official Results Portal
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"houseStandings":[{"house":"RED","gold":37,"silver":29,"bronze":32,"total":98},{"house":"BLUE","gold":27,"silver":20,"bronze":28,"total":75},{"house":"GREEN","gold":34,"silver":40,"bronze":42,"total":116},{"house":"YELLOW","gold":27,"silver":28,"bronze":27,"total":82}],"sportMatrix":[{"sport":"Badminton","RED":{"total":19,"g":7,"s":4,"b":8},"BLUE":{"total":17,"g":7,"s":4,"b":6},"GREEN":{"total":21,"g":5,"s":8,"b":8},"YELLOW":{"total":31,"g":9,"s":10,"b":12},"total":88},{"sport":"Carroms","RED":{"total":10,"g":3,"s":5,"b":2},"BLUE":{"total":5,"g":2,"s":1,"b":2},"GREEN":{"total":7,"g":3,"s":2,"b":2},"YELLOW":{"total":4,"g":1,"s":1,"b":2},"total":26},{"sport":"Chess","RED":{"total":9,"g":2,"s":3,"b":4},"BLUE":{"total":4,"g":2,"s":1,"b":1},"GREEN":{"total":3,"g":2,"s":0,"b":1},"YELLOW":{"total":2,"g":0,"s":2,"b":0},"total":18},{"sport":"Cricket","RED":{"total":2,"g":0,"s":2,"b":0},"BLUE":{"total":1,"g":0,"s":0,"b":1},"GREEN":{"total":1,"g":0,"s":0,"b":1},"YELLOW":{"total":2,"g":2,"s":0,"b":0},"total":6},{"sport":"Fun Activities","RED":{"total":0,"g":0,"s":0,"b":0},"BLUE":{"total":0,"g":0,"s":0,"b":0},"GREEN":{"total":0,"g":0,"s":0,"b":0},"YELLOW":{"total":0,"g":0,"s":0,"b":0},"total":0},{"sport":"Snooker","RED":{"total":0,"g":0,"s":0,"b":0},"BLUE":{"total":0,"g":0,"s":0,"b":0},"GREEN":{"total":0,"g":0,"s":0,"b":0},"YELLOW":{"total":3,"g":1,"s":1,"b":1},"total":3},{"sport":"Swimming","RED":{"total":29,"g":14,"s":7,"b":8},"BLUE":{"total":18,"g":6,"s":7,"b":5},"GREEN":{"total":59,"g":16,"s":22,"b":21},"YELLOW":{"total":20,"g":7,"s":7,"b":6},"total":126},{"sport":"Table Tennis","RED":{"total":15,"g":5,"s":3,"b":7},"BLUE":{"total":16,"g":3,"s":3,"b":10},"GREEN":{"total":12,"g":3,"s":5,"b":4},"YELLOW":{"total":11,"g":5,"s":3,"b":3},"total":54},{"sport":"Tennis","RED":{"total":6,"g":2,"s":4,"b":0},"BLUE":{"total":8,"g":3,"s":2,"b":3},"GREEN":{"total":8,"g":4,"s":1,"b":3},"YELLOW":{"total":2,"g":0,"s":1,"b":1},"total":24},{"sport":"Throwball","RED":{"total":1,"g":0,"s":1,"b":0},"BLUE":{"total":0,"g":0,"s":0,"b":0},"GREEN":{"total":0,"g":0,"s":0,"b":0},"YELLOW":{"total":1,"g":1,"s":0,"b":0},"total":2},{"sport":"Kho Kho","RED":{"total":3,"g":1,"s":0,"b":2},"BLUE":{"total":3,"g":2,"s":1,"b":0},"GREEN":{"total":2,"g":0,"s":1,"b":1},"YELLOW":{"total":4,"g":1,"s":2,"b":1},"total":12},{"sport":"Squash","RED":{"total":4,"g":3,"s":0,"b":1},"BLUE":{"total":3,"g":2,"s":1,"b":0},"GREEN":{"total":3,"g":1,"s":1,"b":1},"YELLOW":{"total":2,"g":0,"s":1,"b":1},"total":12}],"events":[{"sport":"Badminton","category":"19-35 Mens","type":"Singles","gold":[{"house":"GREEN","name":"Ankit Singh","apt":"F 801"}],"silver":[{"house":"YELLOW","name":"Mani Shankar","apt":"D 1805"}],"bronze":[{"house":"GREEN","name":"Anish Nalakonda","apt":"D 804"}]},{"sport":"Badminton","category":"19-35 Womens","type":"Singles","gold":[{"house":"GREEN","name":"Sri Ramya","apt":"C 504"}],"silver":[{"house":"YELLOW","name":"Ravali","apt":"K 602"}],"bronze":[{"house":"RED","name":"Rohini","apt":"E G2"}]},{"sport":"Badminton","category":"35+ Mens","type":"Singles","gold":[{"house":"YELLOW","name":"Eric Pereira","apt":"D 1602"}],"silver":[{"house":"YELLOW","name":"Ashwan Akula","apt":"J 804"}],"bronze":[{"house":"YELLOW","name":"Vivek Agarwal","apt":"N 1806"}]},{"sport":"Badminton","category":"35+ Womens","type":"Singles","gold":[{"house":"YELLOW","name":"Priyanka","apt":"K G6"}],"silver":[{"house":"YELLOW","name":"Ruchi Gadia","apt":"N 404"}],"bronze":[{"house":"YELLOW","name":"Anusha","apt":"N 403"}]},{"sport":"Badminton","category":"45+ Mens","type":"Singles","gold":[{"house":"RED","name":"Ranjith","apt":"E 703"}],"silver":[{"house":"RED","name":"Sreekanth","apt":"B 502"}],"bronze":[{"house":"GREEN","name":"Nagaraju","apt":"D 404"}]},{"sport":"Badminton","category":"45+ Womens","type":"Singles","gold":[{"house":"RED","name":"Sonal","apt":"B 1104"}],"silver":[{"house":"GREEN","name":"Neha Gaurav","apt":"I 1601"}],"bronze":[]},{"sport":"Badminton","category":"60+ Senior Men's","type":"Singles","gold":[{"house":"YELLOW","name":"M N Venkatesh","apt":"K 806"}],"silver":[{"house":"BLUE","name":"ASVS Murthy","apt":"L 603"}],"bronze":[{"house":"RED","name":"Sebastian Jenson","apt":"F 1006"},{"house":"BLUE","name":"D Venkateshwara Reddy","apt":"M 705"}]},{"sport":"Badminton","category":"19-35 Mens","type":"Doubles","gold":[{"house":"BLUE","name":"Ankit & Rajesh","apt":"F 801/F806"}],"silver":[{"house":"BLUE","name":"Sri Krishna/Venkat","apt":"H 203/F 105"}],"bronze":[{"house":"YELLOW","name":"Vivek Agarwal/Advay","apt":"N 1806/N 801"}]},{"sport":"Badminton","category":"19-35 Womens","type":"Doubles","gold":[{"house":"GREEN","name":"Sri Ramya/Kriti","apt":"C 504/C 904"}],"silver":[{"house":"YELLOW","name":"Ravali/Jabali","apt":"K 602/K G1"}],"bronze":[{"house":"GREEN","name":"Jayathra/Manjusha","apt":"A 1701/A 1301"}]},{"sport":"Badminton","category":"19-35 Mixed","type":"Doubles","gold":[{"house":"BLUE","name":"Mukesh/Mahati","apt":"M 604"}],"silver":[{"house":"GREEN","name":"Sandeep/Mira","apt":"C 602/I G4"}],"bronze":[{"house":"RED","name":"Ranjith/Meghana","apt":"E 703"}]},{"sport":"Badminton","category":"35+ Mens","type":"Doubles","gold":[{"house":"YELLOW","name":"Ashwan/Eric","apt":"J 804/D 1602"}],"silver":[{"house":"GREEN","name":"Nagaraju/Phani","apt":"D 404/C 1704"}],"bronze":[{"house":"YELLOW","name":"JayaKrishna/Vijay","apt":"TBD"}]},{"sport":"Badminton","category":"35+ Womens","type":"Doubles","gold":[{"house":"YELLOW","name":"Priyanka/Supriya","apt":"K G6/N 1105"}],"silver":[{"house":"YELLOW","name":"Anusha/Nadia","apt":"N 403/N 402"}],"bronze":[]},{"sport":"Badminton","category":"35+ Mixed","type":"Doubles","gold":[{"house":"YELLOW","name":"Manish/Supriya","apt":"J 1003/N 1105"}],"silver":[{"house":"YELLOW","name":"JK/Priyanka","apt":"K 202/K G6"}],"bronze":[{"house":"YELLOW","name":"Bhanu/Ruchi","apt":"N 403/N 404"}]},{"sport":"Badminton","category":"45+ Mens","type":"Doubles","gold":[{"house":"RED","name":"Sreekanth/Gandhi","apt":"B 1502/E 1306"}],"silver":[{"house":"GREEN","name":"Hiranya/Gopal","apt":"D 506/D 103"}],"bronze":[]},{"sport":"Badminton","category":"45+ Mixed","type":"Doubles","gold":[{"house":"RED","name":"Manoj/Sonal","apt":"B 1104"}],"silver":[],"bronze":[]},{"sport":"Badminton","category":"60+ Senior Men's","type":"Doubles","gold":[{"house":"BLUE","name":"ASVS Murthy/P Ravindranath","apt":"L 603/L 304"}],"silver":[{"house":"BLUE","name":"D Venkateshwara Reddy/E M Reddy","apt":"M 705/L 206"}],"bronze":[{"house":"YELLOW","name":"M N Venkatesh/Y Srinivasa Rao","apt":"K806/D1206"},{"house":"RED","name":"Sebastian Jenson/M. Ravinder","apt":"F1006/E104"}]},{"sport":"Badminton","category":"U-7 Boys","type":"Singles","gold":[{"house":"GREEN","name":"Krish","apt":"D 401"}],"silver":[{"house":"RED","name":"Kiaan Kurmadas","apt":"E 1804"}],"bronze":[{"house":"RED","name":"Raam Alajangi","apt":"B 1006"}]},{"sport":"Badminton","category":"U-9 Boys","type":"Singles","gold":[{"house":"RED","name":"Aarav Sreekanth","apt":"B 502"}],"silver":[{"house":"RED","name":"Faizaan Ahmed","apt":"B 501"}],"bronze":[{"house":"YELLOW","name":"Prajwal Konda","apt":"D 1005"},{"house":"BLUE","name":"Vaibhav","apt":"F 706"}]},{"sport":"Badminton","category":"U-11 Boys","type":"Singles","gold":[{"house":"YELLOW","name":"Vihaan","apt":"N 1806"}],"silver":[{"house":"RED","name":"Aadvik Sreekanth","apt":"B 502"}],"bronze":[{"house":"GREEN","name":"Rahul Siddharth","apt":"C 204"},{"house":"GREEN","name":"Reyansh","apt":"A 1104"}]},{"sport":"Badminton","category":"U-13 Boys","type":"Singles","gold":[{"house":"RED","name":"Azlaan Syed","apt":"B 501"}],"silver":[{"house":"YELLOW","name":"Vikram Ghattamaraju","apt":"K 501"}],"bronze":[{"house":"YELLOW","name":"Himank","apt":"J 802"},{"house":"RED","name":"Keertan Patro","apt":"B 1202"}]},{"sport":"Badminton","category":"U-15 Boys","type":"Singles","gold":[{"house":"BLUE","name":"Advay Kruthiventi","apt":"F 704"}],"silver":[{"house":"BLUE","name":"Saharsh Ram Choudary Bodapati","apt":"M 606"}],"bronze":[{"house":"RED","name":"Soneesh Sakalabhaktula","apt":"E 305"},{"house":"BLUE","name":"Bompallu Dananjay Reddy","apt":"H 202"}]},{"sport":"Badminton","category":"U-17 Boys","type":"Singles","gold":[{"house":"GREEN","name":"Shaurya Agarwal","apt":"D 304"}],"silver":[{"house":"GREEN","name":"Vrishank Venkatesh","apt":"I 901"}],"bronze":[{"house":"GREEN","name":"Gowrish Khullar","apt":"C 1404"},{"house":"GREEN","name":"Aniketh","apt":"A 1604"}]},{"sport":"Badminton","category":"U-7 Girls","type":"Singles","gold":[{"house":"YELLOW","name":"Prisha Singh","apt":"K 1605"}],"silver":[],"bronze":[]},{"sport":"Badminton","category":"U-9 Girls","type":"Singles","gold":[{"house":"RED","name":"Nirvi K Dwarampudi","apt":"B 1603"}],"silver":[{"house":"YELLOW","name":"Aadya Agarwal","apt":"N 1304"}],"bronze":[{"house":"BLUE","name":"Amaira","apt":"M 1506"}]},{"sport":"Badminton","category":"U-11 Girls","type":"Singles","gold":[{"house":"BLUE","name":"Navya Rao","apt":"M G4"}],"silver":[{"house":"GREEN","name":"Vriha Venkatesh","apt":"I 901"}],"bronze":[{"house":"YELLOW","name":"Reshika","apt":"K 202"},{"house":"RED","name":"Nivi Alajangi","apt":"B 1006"}]},{"sport":"Badminton","category":"U-13 Girls","type":"Singles","gold":[{"house":"YELLOW","name":"Dhriti","apt":"J 1106"}],"silver":[{"house":"YELLOW","name":"Prisha K","apt":"N 1305"}],"bronze":[{"house":"GREEN","name":"Ridhi","apt":"D 401"},{"house":"BLUE","name":"P Daksha","apt":"M 501"}]},{"sport":"Badminton","category":"U-15 Girls","type":"Singles","gold":[{"house":"BLUE","name":"Divija Rao","apt":"M G4"}],"silver":[{"house":"GREEN","name":"Vedia Chandwani","apt":"D 806"}],"bronze":[{"house":"BLUE","name":"Jitya","apt":"M 501"},{"house":"YELLOW","name":"Sameeksha","apt":"D 1201"}]},{"sport":"Badminton","category":"U-17 Girls","type":"Singles","gold":[{"house":"BLUE","name":"Dhanvi Chopra","apt":"F 203"}],"silver":[{"house":"GREEN","name":"Tejaswini","apt":"D G1"}],"bronze":[{"house":"YELLOW","name":"Navya Garg","apt":"N 603"}]},{"sport":"Carroms","category":"60+","type":"Singles","gold":[{"house":"GREEN","name":"DEVRAJ","apt":"A1403"}],"silver":[{"house":"RED","name":"RAVINDER","apt":"E104"}],"bronze":[{"house":"YELLOW","name":"MN VENKATESH","apt":"K806"}]},{"sport":"Carroms","category":"19 TO 59","type":"Singles","gold":[{"house":"RED","name":"CHANDRASEKHAR NAIDU","apt":"G1504"}],"silver":[{"house":"RED","name":"NIKHIL TAMMEWAR","apt":"G1905"}],"bronze":[{"house":"BLUE","name":"NAVEEN M","apt":"H1003"}]},{"sport":"Carroms","category":"11 TO 18","type":"Singles","gold":[{"house":"RED","name":"VISHRUTH NAIDU","apt":"G1504"}],"silver":[{"house":"RED","name":"SAKSHAM","apt":"B606"}],"bronze":[{"house":"RED","name":"ATIF","apt":"G405"},{"house":"RED","name":"EVAN TALWAR","apt":"B1105"}]},{"sport":"Carroms","category":"10 & BELOW","type":"Singles","gold":[{"house":"GREEN","name":"REYANSH","apt":"A1104"}],"silver":[{"house":"RED","name":"SATVIK","apt":"G1905"}],"bronze":[{"house":"BLUE","name":"BHUVAN","apt":"F201"},{"house":"GREEN","name":"PRISHA GOYAL","apt":"I1104"}]},{"sport":"Carroms","category":"WOMEN","type":"Singles","gold":[{"house":"BLUE","name":"NAGAMANI","apt":"H206"}],"silver":[{"house":"GREEN","name":"KRISHNAVENI","apt":"A704"}],"bronze":[{"house":"YELLOW","name":"VARSHA","apt":"J706"}]},{"sport":"Carroms","category":"60+","type":"Doubles","gold":[{"house":"GREEN","name":"DEVRAJ & SEKHAR REDDY","apt":"A1403 & D702"}],"silver":[{"house":"YELLOW","name":"MN VENKATESH & SRINIVASA RAO","apt":"K806 & D1206"}],"bronze":[{"house":"RED","name":"RAVINDER & RAVI GUPTA","apt":"E104 & G102"}]},{"sport":"Carroms","category":"19 TO 59","type":"Doubles","gold":[{"house":"YELLOW","name":"JAYAKRISHNA & MADHU SETHURAMAN","apt":"K202&K1701"}],"silver":[{"house":"RED","name":"NIKHIL TAMMEWAR & RAJA REDDY","apt":"G1905 & F1703"}],"bronze":[{"house":"GREEN","name":"SANDEEP & SURYA","apt":"C602"}]},{"sport":"Carroms","category":"18 & BELOW","type":"Doubles","gold":[{"house":"RED","name":"SAKSHAM & EVAN","apt":"B606 & B1105"}],"silver":[{"house":"BLUE","name":"SREE BRAHMANI & SREE CHINMAYI","apt":"L1506"}],"bronze":[{"house":"GREEN","name":"PRISHA GOYAL & ANVIKA DUBEY","apt":"I1104 & A401"},{"house":"GREEN","name":"REYANSH & AVIYUKTH","apt":"A1104 & C1305"}]},{"sport":"Carroms","category":"WOMEN","type":"Doubles","gold":[{"house":"BLUE","name":"NAGAMANI & MEERA NIGAM","apt":"H206 & H1806"}],"silver":[{"house":"GREEN","name":"KRISHNAVENI & CHANDANA","apt":"A704 & A1502"}],"bronze":[]},{"sport":"Chess","category":"10 years and below (girls)","type":"Individual","gold":[{"house":"RED","name":"Aadriti Mishra","apt":"B101"}],"silver":[{"house":"RED","name":"Vaanya Gupta","apt":"B1706"}],"bronze":[{"house":"BLUE","name":"Anuprita Modak","apt":"F901"}]},{"sport":"Chess","category":"8 years and below (boys)","type":"Individual","gold":[{"house":"GREEN","name":"M Sai Sreyas","apt":"C1203"}],"silver":[{"house":"YELLOW","name":"Aadhvik Perla","apt":"K602"}],"bronze":[{"house":"RED","name":"Advaith Reddy Samala","apt":"E1103"}]},{"sport":"Chess","category":"9 years to12 years (boys)","type":"Individual","gold":[{"house":"GREEN","name":"Avyaan K","apt":"I104"}],"silver":[{"house":"BLUE","name":"Vivaan Karri","apt":"L1601"}],"bronze":[{"house":"RED","name":"Riaan Kurmadas","apt":"E1804"}]},{"sport":"Chess","category":"11 years to 19 years (girls)","type":"Individual","gold":[{"house":"RED","name":"Tanyasvi Mannam","apt":"B1906"}],"silver":[{"house":"RED","name":"Aaradhya Ray","apt":"B1802"}],"bronze":[{"house":"RED","name":"Akshada Mishra","apt":"B101"}]},{"sport":"Chess","category":"13 years to 19 years (boys)","type":"Individual","gold":[{"house":"BLUE","name":"Shreyas (TR Ramnarayan)","apt":"M406"}],"silver":[{"house":"RED","name":"Nishanth","apt":"E1004"}],"bronze":[{"house":"RED","name":"Vishruth Naidu","apt":"G1504"}]},{"sport":"Chess","category":"20 years and above (open)","type":"Individual","gold":[{"house":"BLUE","name":"Sanjay (TR Ramchandran)","apt":"M406"}],"silver":[{"house":"YELLOW","name":"Sreenivas Chamarthi","apt":"KG6"}],"bronze":[{"house":"GREEN","name":"Pritam Banerjee","apt":"D906"}]},{"sport":"Squash","category":"10 years and below","type":"Individual","gold":[{"house":"BLUE","name":"Vivansh","apt":"H401"}],"silver":[],"bronze":[]},{"sport":"Squash","category":"16 years and below","type":"Individual","gold":[{"house":"GREEN","name":"Siva Rohith","apt":"D502"}],"silver":[],"bronze":[]},{"sport":"Squash","category":"19 years to 35 years (women)","type":"Individual","gold":[{"house":"RED","name":"Meghana Ranjith","apt":"E703"}],"silver":[],"bronze":[]},{"sport":"Squash","category":"21 years to 40 years (men)","type":"Individual","gold":[{"house":"BLUE","name":"Ankit Singh","apt":"F801"}],"silver":[{"house":"GREEN","name":"Madhukar Rajanala","apt":"D503"}],"bronze":[{"house":"RED","name":"Aditya Lavanuru","apt":"F1002"}]},{"sport":"Squash","category":"41 years to 60 years (men)","type":"Individual","gold":[{"house":"RED","name":"Ranjith Palani","apt":"E703"}],"silver":[{"house":"YELLOW","name":"Nagesh Mullapudi","apt":"D1802"}],"bronze":[{"house":"GREEN","name":"Atul Dubey","apt":"A401"}]},{"sport":"Squash","category":"60 years and above (men)","type":"Individual","gold":[{"house":"RED","name":"M Ravinder","apt":"E104"}],"silver":[{"house":"BLUE","name":"P Ravindranath","apt":"L304"}],"bronze":[{"house":"YELLOW","name":"M N Venkatesh","apt":"K806"}]},{"sport":"Snooker","category":"Singles","type":"Individual","gold":[{"house":"YELLOW","name":"Vikram kota","apt":"J-205"}],"silver":[{"house":"YELLOW","name":"Vivek Abhichandani","apt":"D-1003"}],"bronze":[{"house":"YELLOW","name":"Sumanth Krishna D","apt":"D-1704"}]},{"sport":"Swimming","category":"Freestyle Girls 7\u20139 Years","type":"Individual","gold":[{"house":"GREEN","name":"Bhuvigna Reddy","apt":"I1502"}],"silver":[{"house":"BLUE","name":"Anuprita Modak","apt":"F901"}],"bronze":[{"house":"GREEN","name":"Tanisha","apt":"A705"}]},{"sport":"Swimming","category":"Freestyle Boys 7\u20139 Years","type":"Individual","gold":[{"house":"GREEN","name":"Satyarth Talukdar","apt":"D506"}],"silver":[{"house":"GREEN","name":"Prayaan Shukla","apt":"C705"}],"bronze":[{"house":"GREEN","name":"Shivansh","apt":"C603"}]},{"sport":"Swimming","category":"Kickboard Girls 7\u20139 Years","type":"Individual","gold":[{"house":"BLUE","name":"Rithvika Pavuluru","apt":"FG3"}],"silver":[{"house":"YELLOW","name":"Ishika","apt":"J1204"}],"bronze":[{"house":"GREEN","name":"Shreya Bhat","apt":"A1203"}]},{"sport":"Swimming","category":"Kickboard Boys 7\u20139 Years","type":"Individual","gold":[{"house":"YELLOW","name":"Manay Beohar","apt":"K1406"}],"silver":[{"house":"YELLOW","name":"Kiaan Rohatgi","apt":"K1105"}],"bronze":[]},{"sport":"Swimming","category":"Backstroke Girls 7\u20139 Years","type":"Individual","gold":[{"house":"GREEN","name":"Bhuvigna Reddy","apt":"I1502"}],"silver":[{"house":"BLUE","name":"Anuprita Modak","apt":"F901"}],"bronze":[{"house":"GREEN","name":"Tanisha","apt":"A705"}]},{"sport":"Swimming","category":"Freestyle Girls 10\u201312 Years","type":"Individual","gold":[{"house":"RED","name":"Aahana Kaushik","apt":"E1501"}],"silver":[{"house":"GREEN","name":"Keya Parashar","apt":"A1704"}],"bronze":[{"house":"GREEN","name":"Ridhi","apt":"D401"}]},{"sport":"Swimming","category":"Freestyle Boys 10\u201312 Years","type":"Individual","gold":[{"house":"GREEN","name":"Shashwat Surya Talukdar","apt":"D506"}],"silver":[{"house":"RED","name":"Vivaan","apt":"E1501"}],"bronze":[{"house":"GREEN","name":"Rajdeep Tananki","apt":"I1604"}]},{"sport":"Swimming","category":"Backstroke Girls 10\u201312 Years","type":"Individual","gold":[{"house":"RED","name":"Aahana Kaushik","apt":"E1501"}],"silver":[{"house":"YELLOW","name":"Sayali Dalvi","apt":"N302"}],"bronze":[{"house":"GREEN","name":"Keya Parashar","apt":"A1704"}]},{"sport":"Swimming","category":"Backstroke Boys 10\u201312 Years","type":"Individual","gold":[{"house":"GREEN","name":"Shashwat Surya Talukdar","apt":"D506"}],"silver":[{"house":"RED","name":"Vivaan","apt":"E1501"}],"bronze":[{"house":"GREEN","name":"Rajdeep Tananki","apt":"I1604"}]},{"sport":"Swimming","category":"Breaststroke Girls 10\u201312 Years","type":"Individual","gold":[{"house":"RED","name":"Aahana Kaushik","apt":"E1501"}],"silver":[{"house":"RED","name":"Sai Varnika","apt":"B303"}],"bronze":[{"house":"GREEN","name":"Ridhi","apt":"D401"}]},{"sport":"Swimming","category":"Breaststroke Boys 10\u201312 Years","type":"Individual","gold":[{"house":"GREEN","name":"Shashwat Surya Talukdar","apt":"D506"}],"silver":[{"house":"GREEN","name":"Rajdeep Tananki","apt":"I1604"}],"bronze":[{"house":"RED","name":"Vivaan","apt":"E1501"}]},{"sport":"Swimming","category":"Endurance Girls 10\u201312 Years","type":"Individual","gold":[{"house":"RED","name":"Aahana Kaushik","apt":"E1501"}],"silver":[{"house":"GREEN","name":"Anayrah Tiwari","apt":"D105"}],"bronze":[]},{"sport":"Swimming","category":"Endurance Boys 10\u201312 Years","type":"Individual","gold":[{"house":"RED","name":"Vivaan","apt":"E1501"}],"silver":[{"house":"GREEN","name":"Shashwat Surya Talukdar","apt":"D506"}],"bronze":[{"house":"GREEN","name":"Rajdeep Tananki","apt":"I1604"}]},{"sport":"Swimming","category":"Freestyle Girls 13\u201317 Years","type":"Individual","gold":[{"house":"BLUE","name":"Divija Rao","apt":"MG4"}],"silver":[{"house":"GREEN","name":"Tejaswini","apt":"DG1"}],"bronze":[{"house":"GREEN","name":"Viviktha Gopalakrishnan","apt":"D103"}]},{"sport":"Swimming","category":"Freestyle Boys 13\u201317 Years","type":"Individual","gold":[{"house":"YELLOW","name":"Anirudh Mishra","apt":"J1004"}],"silver":[{"house":"RED","name":"Siddhesh Reddy","apt":"F1306"}],"bronze":[{"house":"GREEN","name":"Ishan Sarkar","apt":"C201"}]},{"sport":"Swimming","category":"Breaststroke Girls 13\u201317 Years","type":"Individual","gold":[{"house":"BLUE","name":"Divija Rao","apt":"MG4"}],"silver":[{"house":"GREEN","name":"Viviktha Gopalakrishnan","apt":"D103"}],"bronze":[{"house":"GREEN","name":"Tejaswini","apt":"DG1"}]},{"sport":"Swimming","category":"Breaststroke Boys 13\u201317 Years","type":"Individual","gold":[{"house":"RED","name":"Siddhesh Reddy","apt":"F1306"}],"silver":[{"house":"BLUE","name":"Prateik Reddy","apt":"L106"}],"bronze":[{"house":"GREEN","name":"Ishan Sarkar","apt":"C201"}]},{"sport":"Swimming","category":"Backstroke Girls 13\u201317 Years","type":"Individual","gold":[{"house":"GREEN","name":"Tejaswini","apt":"DG1"}],"silver":[{"house":"GREEN","name":"Viviktha Gopalakrishnan","apt":"D103"}],"bronze":[{"house":"GREEN","name":"Vedika Chandwani","apt":"D806"}]},{"sport":"Swimming","category":"Backstroke Boys 13\u201317 Years","type":"Individual","gold":[{"house":"YELLOW","name":"Anirudh Mishra","apt":"J1004"}],"silver":[{"house":"GREEN","name":"Avya Nanda AV","apt":"A1205"}],"bronze":[{"house":"RED","name":"Siddhesh Reddy","apt":"F1306"}]},{"sport":"Swimming","category":"Endurance Girls 13\u201317 Years","type":"Individual","gold":[{"house":"BLUE","name":"Divija Rao","apt":"MG4"}],"silver":[{"house":"GREEN","name":"Tejaswini","apt":"DG1"}],"bronze":[{"house":"GREEN","name":"Viviktha Gopalakrishnan","apt":"D103"}]},{"sport":"Swimming","category":"Endurance Boys 13\u201317 Years","type":"Individual","gold":[{"house":"YELLOW","name":"Anirudh Mishra","apt":"J1004"}],"silver":[{"house":"GREEN","name":"Avya Nanda AV","apt":"A1205"}],"bronze":[{"house":"RED","name":"Siddhesh Reddy","apt":"F1306"}]},{"sport":"Swimming","category":"Freestyle Female 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"RED","name":"Meghana","apt":"E703"}],"silver":[{"house":"GREEN","name":"Noopur","apt":"A1704"}],"bronze":[{"house":"RED","name":"Bindu Ram","apt":"B1006"}]},{"sport":"Swimming","category":"Freestyle Male 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"YELLOW","name":"Kasyap Velampalli","apt":"J906"}],"silver":[{"house":"BLUE","name":"Rajesh K","apt":"F806"}],"bronze":[{"house":"BLUE","name":"Aditya","apt":"F904"}]},{"sport":"Swimming","category":"Breaststroke Female 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"GREEN","name":"Noopur","apt":"A1704"}],"silver":[{"house":"RED","name":"Meghana","apt":"E703"}],"bronze":[{"house":"RED","name":"Bindu Ram","apt":"B1006"}]},{"sport":"Swimming","category":"Breaststroke Male 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"GREEN","name":"Shivram Ramanathan","apt":"I604"}],"silver":[{"house":"YELLOW","name":"Kasyap Velampalli","apt":"J906"}],"bronze":[{"house":"BLUE","name":"Rajesh K","apt":"F806"}]},{"sport":"Swimming","category":"Backstroke Female 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"RED","name":"Meghana","apt":"E703"}],"silver":[{"house":"GREEN","name":"Noopur","apt":"A1704"}],"bronze":[{"house":"RED","name":"Bindu Ram","apt":"B1006"}]},{"sport":"Swimming","category":"Backstroke Male 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"BLUE","name":"Rajesh K","apt":"F806"}],"silver":[{"house":"GREEN","name":"Shivram Ramanathan","apt":"I604"}],"bronze":[{"house":"YELLOW","name":"Prashant Pai","apt":"J1803"}]},{"sport":"Swimming","category":"Endurance Female 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"GREEN","name":"Noopur","apt":"A1704"}],"silver":[{"house":"RED","name":"Bindu Ram","apt":"B1006"}],"bronze":[]},{"sport":"Swimming","category":"Endurance Male 18\u201339 Years (18\u201328 & 29\u201339 merged)","type":"Individual","gold":[{"house":"YELLOW","name":"Kasyap Velampalli","apt":"J906"}],"silver":[{"house":"GREEN","name":"Shivram Ramanathan","apt":"I604"}],"bronze":[{"house":"BLUE","name":"Rajesh K","apt":"F806"}]},{"sport":"Swimming","category":"Freestyle Female 40\u201359 Years","type":"Individual","gold":[{"house":"BLUE","name":"Nidhi Myne","apt":"L601"}],"silver":[{"house":"GREEN","name":"Ritika Khullar","apt":"C1404"}],"bronze":[{"house":"GREEN","name":"Krithi","apt":"C904"}]},{"sport":"Swimming","category":"Freestyle Male 40\u201359 Years","type":"Individual","gold":[{"house":"RED","name":"Ranjith","apt":"E703"}],"silver":[{"house":"YELLOW","name":"Rudresh","apt":"J706"}],"bronze":[{"house":"GREEN","name":"Suresh Tananki","apt":"I1604"}]},{"sport":"Swimming","category":"Breaststroke Female 40\u201359 Years","type":"Individual","gold":[{"house":"GREEN","name":"Ritika Khullar","apt":"C1404"}],"silver":[{"house":"BLUE","name":"Nidhi Myne","apt":"L601"}],"bronze":[{"house":"GREEN","name":"Krithi","apt":"C904"}]},{"sport":"Swimming","category":"Breaststroke Male 40\u201359 Years","type":"Individual","gold":[{"house":"GREEN","name":"Naga","apt":"D401"}],"silver":[{"house":"GREEN","name":"Suresh Tananki","apt":"I1604"}],"bronze":[{"house":"YELLOW","name":"Rudresh","apt":"J706"}]},{"sport":"Swimming","category":"Endurance Male 40\u201359 Years","type":"Individual","gold":[{"house":"RED","name":"Ranjith","apt":"E703"}],"silver":[{"house":"GREEN","name":"Suresh Tananki","apt":"I1604"}],"bronze":[{"house":"YELLOW","name":"Rudresh","apt":"J706"}]},{"sport":"Swimming","category":"Family Relay Mixed / Family Teams","type":"Relay","gold":[{"house":"RED","name":"Ranjith / Meghana","apt":"E703"}],"silver":[{"house":"GREEN","name":"Noopur / Keya Parashar","apt":"A1704"}],"bronze":[{"house":"GREEN","name":"Suresh / Rajdeep & Vijay / Bhuvigna","apt":"I1604 / I1502"}]},{"sport":"Swimming","category":"Friends Relay Friends Teams","type":"Relay","gold":[{"house":"GREEN","name":"Rajdeep / Aarav","apt":"I1604 / I1003"}],"silver":[{"house":"GREEN","name":"Ridhi / Tejashwani","apt":"D401 / DG1"}],"bronze":[{"house":"RED","name":"Ranjith / Naveen","apt":"E703 / E1804"}]},{"sport":"Swimming","category":"Freestyle Boys Under 6","type":"Individual","gold":[{"house":"GREEN","name":"Vishwak Shourya","apt":"I806"}],"silver":[{"house":"BLUE","name":"Viaan Karpurapu","apt":"M906"}],"bronze":[{"house":"YELLOW","name":"Advait Pai & Rishik Agarwal","apt":"J1803 / C503"}]},{"sport":"Swimming","category":"Backstroke Boys Under 6","type":"Individual","gold":[{"house":"GREEN","name":"Vishwak Shourya","apt":"I806"}],"silver":[{"house":"BLUE","name":"Viaan Karpurapu","apt":"M906"}],"bronze":[{"house":"GREEN","name":"Rishik Agrawal","apt":"C503"}]},{"sport":"Swimming","category":"Kickboard Boys Under 6","type":"Individual","gold":[{"house":"GREEN","name":"Krish","apt":"D401"}],"silver":[{"house":"RED","name":"Amaira Zain Tanvi","apt":"G105"}],"bronze":[{"house":"BLUE","name":"Agastya Myne","apt":"L601"}]},{"sport":"Swimming","category":"Freestyle Male 60 & Above","type":"Individual","gold":[{"house":"YELLOW","name":"Yogesh pal","apt":"K1105"}],"silver":[{"house":"YELLOW","name":"Satya Narayana Sangita","apt":"N101"}],"bronze":[{"house":"RED","name":"Ch Ramesh babu","apt":"BG1"}]},{"sport":"Swimming","category":"Backstroke Male 60 & Above","type":"Individual","gold":[{"house":"RED","name":"M Ravinder","apt":"E104"}],"silver":[{"house":"GREEN","name":"Madhukar Ranjan","apt":"I401"}],"bronze":[{"house":"YELLOW","name":"Satya Narayana Sangita","apt":"N101"}]},{"sport":"Swimming","category":"Breaststroke Male 60 & Above","type":"Individual","gold":[{"house":"RED","name":"Ch Ramesh babu","apt":"BG1"}],"silver":[{"house":"GREEN","name":"Madhukar Ranjan","apt":"I401"}],"bronze":[{"house":"BLUE","name":"Chintamani Sabnis","apt":"F901"}]},{"sport":"Swimming","category":"Endurance Male 60 & Above","type":"Individual","gold":[{"house":"RED","name":"Ch Ramesh babu","apt":"BG1"}],"silver":[{"house":"YELLOW","name":"Yogesh pal","apt":"K1105"}],"bronze":[{"house":"YELLOW","name":"Satya Narayana Sangita","apt":"N101"}]},{"sport":"Table Tennis","category":"Women\u2019s","type":"Singles","gold":[{"house":"RED","name":"Shruti Challani","apt":"G903"}],"silver":[{"house":"GREEN","name":"Shilpa Badekila","apt":"A1203"}],"bronze":[{"house":"RED","name":"Lakshmi Sruthi Viswanatha","apt":"J501"},{"house":"GREEN","name":"Sriramya","apt":"C504"}]},{"sport":"Table Tennis","category":"U15 Girls","type":"Singles","gold":[{"house":"GREEN","name":"Viviktha Gopalakrishnan","apt":"D103"}],"silver":[{"house":"GREEN","name":"Modadugu Yuktha","apt":"I1506"}],"bronze":[]},{"sport":"Table Tennis","category":"U17 Girls","type":"Singles","gold":[{"house":"YELLOW","name":"Navya Garg","apt":"N603"}],"silver":[],"bronze":[]},{"sport":"Table Tennis","category":"U17 Boys","type":"Singles","gold":[{"house":"YELLOW","name":"Arya Madhusudhan","apt":"K1701"}],"silver":[],"bronze":[]},{"sport":"Table Tennis","category":"U15 Boys","type":"Singles","gold":[{"house":"BLUE","name":"Ridhwan Daram","apt":"M303"}],"silver":[{"house":"BLUE","name":"Shreyas","apt":"M406"}],"bronze":[{"house":"RED","name":"Atif","apt":"G405"}]},{"sport":"Table Tennis","category":"U13 Boys","type":"Singles","gold":[{"house":"GREEN","name":"Aarav Barar","apt":"I1003"}],"silver":[{"house":"GREEN","name":"Avyaan K","apt":"I104"}],"bronze":[{"house":"BLUE","name":"Maanvith Chowdary Bezawada","apt":"F606"},{"house":"GREEN","name":"Nvyan","apt":"A506"}]},{"sport":"Table Tennis","category":"U11 Boys","type":"Singles","gold":[{"house":"RED","name":"Riaan Kurmadas","apt":"E1804"}],"silver":[{"house":"RED","name":"Siddarth Kurup","apt":"E105"}],"bronze":[{"house":"BLUE","name":"Ayaan Karri","apt":"L1601"},{"house":"YELLOW","name":"Aadit pant","apt":"N306"}]},{"sport":"Table Tennis","category":"U13 Girls","type":"Singles","gold":[{"house":"RED","name":"Aahana Kaushik","apt":"E1501"}],"silver":[{"house":"GREEN","name":"Riddhi","apt":"D401"}],"bronze":[{"house":"RED","name":"Prisha Duddila","apt":"G501"},{"house":"RED","name":"Myra Srivastava","apt":"F1603"}]},{"sport":"Table Tennis","category":"U11 Girls","type":"Singles","gold":[{"house":"GREEN","name":"Navika Agarwal","apt":"D304"}],"silver":[{"house":"GREEN","name":"THANASVI DASARI","apt":"A1602"}],"bronze":[{"house":"BLUE","name":"ANUPRITA MODAK","apt":"F901"},{"house":"GREEN","name":"Taushini Shukla","apt":"C705"}]},{"sport":"Table Tennis","category":"U9 Girls","type":"Singles","gold":[{"house":"BLUE","name":"Mahanya Chowdary Bezawada","apt":"F606"}],"silver":[{"house":"YELLOW","name":"Arvika Kantamneni","apt":"N1104"}],"bronze":[{"house":"YELLOW","name":"M VIVIKTHA","apt":"JG4"},{"house":"RED","name":"Mahi Srivastava","apt":"F1603"}]},{"sport":"Table Tennis","category":"U9 Boys","type":"Singles","gold":[{"house":"RED","name":"Vihaan Srivastava","apt":"B1702"}],"silver":[{"house":"RED","name":"Bhavin Mannam","apt":"B1906"}],"bronze":[{"house":"YELLOW","name":"Adithya Mokkala","apt":"K1001"},{"house":"BLUE","name":"Vivansh","apt":"H401"}]},{"sport":"Table Tennis","category":"40-59 Open Singles","type":"Singles","gold":[{"house":"YELLOW","name":"Srikanth Viswanatha","apt":"J501"}],"silver":[{"house":"RED","name":"Sridhar Veera","apt":"E1106"}],"bronze":[{"house":"BLUE","name":"Ravi Gupta","apt":"H201"},{"house":"BLUE","name":"Kiran V","apt":""}]},{"sport":"Table Tennis","category":"19-39 Singles","type":"Singles","gold":[{"house":"BLUE","name":"Nikhil Jain","apt":""}],"silver":[{"house":"BLUE","name":"Pavan","apt":""}],"bronze":[{"house":"RED","name":"Avinash","apt":""},{"house":"GREEN","name":"Karthik","apt":""}]},{"sport":"Table Tennis","category":"Open Doubles","type":"Doubles","gold":[{"house":"RED","name":"Sridhar V, Sunil S","apt":""}],"silver":[{"house":"YELLOW","name":"Srikanth V, Srikanth C","apt":""}],"bronze":[{"house":"BLUE","name":"Kiran V & Ravindra K","apt":""},{"house":"BLUE","name":"Pavan & Jayashankar","apt":""}]},{"sport":"Table Tennis","category":"60+ Singles","type":"Singles","gold":[{"house":"YELLOW","name":"YSR","apt":""}],"silver":[{"house":"YELLOW","name":"MN Venkatesh","apt":""}],"bronze":[{"house":"BLUE","name":"ASVS Murthy","apt":""},{"house":"BLUE","name":"Ramana Vithala","apt":""}]},{"sport":"Table Tennis","category":"60+ Doubles","type":"Doubles","gold":[{"house":"YELLOW","name":"MN Venkatesh & YSR","apt":""}],"silver":[{"house":"BLUE","name":"ASVS Murthy & P Ravindranath","apt":""}],"bronze":[{"house":"RED","name":"Ravinder & DV Reddy","apt":""}]},{"sport":"Tennis","category":"U9 Mixed Singles","type":"Singles","gold":[{"house":"GREEN","name":"Satyarth Talukdar","apt":""}],"silver":[{"house":"RED","name":"Miaara George Saini","apt":""}],"bronze":[{"house":"BLUE","name":"Rudra Pratap Singh","apt":""},{"house":"GREEN","name":"Prayaan Shukla","apt":""}]},{"sport":"Tennis","category":"U13 Boys Singles","type":"Singles","gold":[{"house":"BLUE","name":"Shreyas (TR Ramnarayan)","apt":""}],"silver":[{"house":"BLUE","name":"Mahidhar R","apt":""}],"bronze":[]},{"sport":"Tennis","category":"U11 Boys Singles","type":"Singles","gold":[{"house":"RED","name":"Shiva Sharan","apt":""}],"silver":[{"house":"BLUE","name":"Anban","apt":""}],"bronze":[{"house":"BLUE","name":"Riyansh Gupta","apt":""},{"house":"GREEN","name":"Reyansh","apt":""}]},{"sport":"Tennis","category":"U14 Girls Singles","type":"Singles","gold":[{"house":"GREEN","name":"Ridhi","apt":""}],"silver":[{"house":"RED","name":"Aashvi Singh","apt":""}],"bronze":[{"house":"YELLOW","name":"Sayali Dalvi","apt":""}]},{"sport":"Tennis","category":"U11 Girls Singles","type":"Singles","gold":[{"house":"GREEN","name":"Taushini Shukla","apt":""}],"silver":[{"house":"RED","name":"Kashvi Srivastava","apt":""}],"bronze":[{"house":"GREEN","name":"Mahira Shaik","apt":""}]},{"sport":"Tennis","category":"U15 Boys Singles","type":"Singles","gold":[{"house":"BLUE","name":"Arjun Agarwal","apt":""}],"silver":[{"house":"YELLOW","name":"Rishit Kharat","apt":""}],"bronze":[]},{"sport":"Tennis","category":"U13 Mixed Doubles","type":"Doubles","gold":[{"house":"RED","name":"Maram Ramachandra Viyaan / Shiva Sharan","apt":""}],"silver":[{"house":"GREEN","name":"Taushini Shukla / Ridhi","apt":""}],"bronze":[]},{"sport":"Tennis","category":"U15 Mixed Doubles","type":"Doubles","gold":[{"house":"BLUE","name":"Arjun Agarwal / Hari","apt":""}],"silver":[],"bronze":[]},{"sport":"Tennis","category":"Adult Team","type":"Team","gold":[{"house":"GREEN","name":"Team GREEN (Krishna Karri, Yatin, Manu, Riaz, Krishna Masam, Abhilash, Manoj, Hiranya, Bhaskar, Sandeep, Naga, Vineet)","apt":""}],"silver":[{"house":"RED","name":"Team RED (Shiv Shankar, Vishal, Atul, Bikram, Siddharth, Bhavin, Joy, Ramesh, Ranjith, Arnab, Naveen Kurmadas)","apt":""}],"bronze":[{"house":"BLUE","name":"Team BLUE (Prium, Nirav, Avinash, Lalith, Ankit, Srikanth, Ravi K, Arjun, Nandon, Ravi Addepalli)","apt":""}]},{"sport":"Cricket","category":"Men (360 Box Cricket)","type":"Team","gold":[{"house":"YELLOW","name":"Team YELLOW (Abhijeet Singh, Ashwan Kumar, Bhanu Prakash, JK, Neeteesh Singh, Prashant Singh, Prathmesh Rustagi, Promit Pattnaik, Rama Krishna, Rudresh Chand, Sandeep Mishra, Sreenivas Chamarthi, Sunil, Ramiz Siddiqui)","apt":""}],"silver":[{"house":"RED","name":"Team RED (Aditya L, Aniketh, Hardik, Ishan Aggarwal, Mudit Srivastava, Naveen Alajangi, Naveen Kurmadas, Pavan, Phanindra Miryala, Rahul Singh, Ranjith, Samarth Bhaiya, Santosh Bhaskar, Venkatesh Reddy)","apt":""}],"bronze":[{"house":"BLUE","name":"Team BLUE (Ankur Modi, Archit Sridhar, Ashok, Hari Kishan, Mukesh Anand, Mukesh Reddy Gandluru, Murali Krishna, Naveen, Nihith, Rajeshhh, Rohit Jaiswal, Vijay T)","apt":""}]},{"sport":"Cricket","category":"Women (360 Box Cricket)","type":"Team","gold":[{"house":"YELLOW","name":"Team YELLOW (Anu Bhanu, Anusha Reddi, Archana, Bhanu, Jayalakshmi Narava, Karuna Shree, Nadia Rao, Priyanka Chamarthi, Srilasya Kompella, Yogitha)","apt":""}],"silver":[{"house":"RED","name":"Team RED (Amrutha Kalidindi, Aparna N, Bindu, Meghana Ranjith, Pawaneesha, Priya Vatsalam, Rohini B, Sanjana Gunda, Soumya reddy)","apt":""}],"bronze":[{"house":"GREEN","name":"Team GREEN (Anumeha, Himanshi, Meenal, Minu Sevvana, Mounika, Padma, Prachi, Prerna, Ritika, Shruti Agrawal, Sravani)","apt":""}]},{"sport":"Throwball","category":"Womens Sr","type":"Team","gold":[{"house":"YELLOW","name":"Team YELLOW (Anusha Reddi (N1905), Anusha (N403), Priyanka (KG6), Archana (N1104), Bhanu (N1105), Preeti Dewan (N406), Anupama Pai (J1803), Jaya (K202), Srllasya (N706), Karunashree (N1104), Varsha (J706), Ravali (K602), Nadia Rao (N402))","apt":""}],"silver":[{"house":"RED","name":"Team RED (Siri (E404), Baaswini (E1105), Vanaja (E1404), Lavanya (E1302), Sanjana (E1104), Meghana (E703), Aparna (E703), Neelima (E403), Rohini (E G2), Soumya (F 1303), Suruchi (E1406), Shruti Challani (G 903), Soujanya (B 301))","apt":""}],"bronze":[]},{"sport":"Kho Kho","category":"Men (Sr)","type":"Team","gold":[{"house":"BLUE","name":"Team BLUE","apt":""}],"silver":[{"house":"YELLOW","name":"Team YELLOW","apt":""}],"bronze":[{"house":"RED","name":"Team RED","apt":""}]},{"sport":"Kho Kho","category":"Women (Sr)","type":"Team","gold":[{"house":"YELLOW","name":"Team YELLOW","apt":""}],"silver":[{"house":"BLUE","name":"Team BLUE","apt":""}],"bronze":[{"house":"RED","name":"Team RED","apt":""}]},{"sport":"Kho Kho","category":"Kids ( Mixed) (12 to 18)","type":"Team","gold":[{"house":"BLUE","name":"Team BLUE","apt":""}],"silver":[{"house":"YELLOW","name":"Team YELLOW","apt":""}],"bronze":[{"house":"GREEN","name":"Team GREEN","apt":""}]},{"sport":"Kho Kho","category":"Kids ( Mixed) (9 to 11)","type":"Team","gold":[{"house":"RED","name":"Team RED","apt":""}],"silver":[{"house":"GREEN","name":"Team GREEN","apt":""}],"bronze":[{"house":"YELLOW","name":"Team YELLOW","apt":""}]},{"sport":"Kho Kho","category":"Kids ( Mixed) (4 to 8)","type":"Team","gold":[{"house":"BLUE","name":"Team BLUE","apt":""}],"silver":[{"house":"YELLOW","name":"Team YELLOW","apt":""}],"bronze":[{"house":"GREEN","name":"Team GREEN","apt":""}]}]};
+
+    let houseSort = "total";
+    let activeSport = "ALL";
+    let activeHouse = "ALL";
+    let activeType = "ALL";
+    let searchQuery = "";
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setHouseSort(mode) {
+      houseSort = mode;
+      document.getElementById("sortTotalBtn").classList.toggle("active", mode === "total");
+      document.getElementById("sortGoldBtn").classList.toggle("active", mode === "gold");
+      renderHouses();
+    }
+
+    function renderHouses() {
+      const sorted = [...DATA.houseStandings].sort((a, b) => {
+        if (houseSort === "gold") {
+          return b.gold - a.gold || b.total - a.total;
+        }
+        return b.total - a.total || b.gold - a.gold;
+      });
+
+      const grid = document.getElementById("housesGrid");
+      grid.innerHTML = sorted.map((h, idx) => {
+        const gp = (h.gold / h.total * 100).toFixed(1);
+        const sp = (h.silver / h.total * 100).toFixed(1);
+        const bp = (h.bronze / h.total * 100).toFixed(1);
+        return `
+          <div class="house-card ${h.house}" onclick="filterByHouse('${h.house}')">
+            <div class="house-top">
+              <div>
+                <div class="house-name">
+                  <span class="dot ${h.house}" style="width:12px;height:12px;"></span>
+                  ${h.house}
+                </div>
+                <span class="rank-badge">#${idx + 1} Overall</span>
+              </div>
+              <div class="house-total">
+                ${h.total}
+                <span>Total Medals</span>
+              </div>
+            </div>
+            <div class="medal-pills">
+              <div class="m-pill">🥇 ${h.gold}<small>Gold</small></div>
+              <div class="m-pill">🥈 ${h.silver}<small>Silver</small></div>
+              <div class="m-pill">🥉 ${h.bronze}<small>Bronze</small></div>
+            </div>
+            <div class="bar-track" title="Gold: ${h.gold}, Silver: ${h.silver}, Bronze: ${h.bronze}">
+              <div class="bar-g" style="width:${gp}%"></div>
+              <div class="bar-s" style="width:${sp}%"></div>
+              <div class="bar-b" style="width:${bp}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMatrix() {
+      const fmt = (obj) => obj.total === 0
+        ? `<span style="color:var(--muted)">0</span>`
+        : `<strong>${obj.total}</strong><span class="gsb-sub">(${obj.g}G/${obj.s}S/${obj.b}B)</span>`;
+
+      const tbody = document.getElementById("matrixBody");
+      tbody.innerHTML = DATA.sportMatrix.map(row => `
+        <tr onclick="jumpToSport('${esc(row.sport)}')">
+          <td><strong>${esc(row.sport)}</strong></td>
+          <td>${fmt(row.RED)}</td>
+          <td>${fmt(row.BLUE)}</td>
+          <td>${fmt(row.GREEN)}</td>
+          <td>${fmt(row.YELLOW)}</td>
+          <td><strong>${row.total}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderPills() {
+      const sports = ["ALL", ...DATA.sportMatrix.map(s => s.sport)];
+      document.getElementById("sportPills").innerHTML = sports.map(s => `
+        <button class="pill ${activeSport === s ? 'active' : ''}" onclick="setSport('${esc(s)}')">
+          ${s === "ALL" ? "All Sports" : esc(s)}
+        </button>
+      `).join("");
+
+      const houses = ["ALL", "RED", "BLUE", "GREEN", "YELLOW"];
+      document.getElementById("housePills").innerHTML = houses.map(h => `
+        <button class="pill house-${h} ${activeHouse === h ? 'active' : ''}" onclick="setHouse('${h}')">
+          ${h === "ALL" ? "All Houses" : h + " House"}
+        </button>
+      `).join("");
+    }
+
+    function setSport(s) {
+      activeSport = s;
+      renderPills();
+      renderEvents();
+    }
+
+    function setHouse(h) {
+      activeHouse = h;
+      renderPills();
+      renderEvents();
+    }
+
+    function filterByHouse(h) {
+      activeHouse = h;
+      renderPills();
+      renderEvents();
+      document.getElementById("explorerSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function jumpToSport(s) {
+      activeSport = s;
+      renderPills();
+      renderEvents();
+      document.getElementById("explorerSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetFilters() {
+      activeSport = "ALL";
+      activeHouse = "ALL";
+      activeType = "ALL";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("typeSelect").value = "ALL";
+      renderPills();
+      renderEvents();
+    }
+
+    function renderWinnerRows(list, icon) {
+      return list.map(w => `
+        <div class="podium-row">
+          <div class="medal-icon">${icon}</div>
+          <div class="winner-info">
+            <div class="winner-top">
+              ${w.house ? `<span class="house-badge ${w.house}">${esc(w.house)}</span>` : ""}
+              <span class="winner-name">${esc(w.name || "—")}</span>
+            </div>
+            ${w.apt ? `<div class="winner-apt">Apt: ${esc(w.apt)}</div>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderEvents() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = DATA.events.filter(ev => {
+        if (activeSport !== "ALL" && ev.sport !== activeSport) return false;
+        if (activeType !== "ALL" && ev.type !== activeType) return false;
+        const allWinners = [...ev.gold, ...ev.silver, ...ev.bronze];
+        if (activeHouse !== "ALL") {
+          const hasHouse = allWinners.some(w => w.house === activeHouse);
+          if (!hasHouse) return false;
+        }
+        if (q) {
+          const hay = [
+            ev.sport,
+            ev.category,
+            ev.type,
+            ...allWinners.map(w => `${w.house} ${w.name} ${w.apt}`)
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("resultsCount").textContent =
+        `Showing ${filtered.length} of ${DATA.events.length} events`;
+
+      const grid = document.getElementById("eventsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px;">No matching events found</p>
+            <p>${activeSport === "Fun Activities" ? "No events or medals were recorded for Fun Activities in the official results." : "Try clearing your search or switching sport/house filters."}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ev => `
+        <div class="event-card">
+          <div class="event-head">
+            <div>
+              <div class="event-sport">${esc(ev.sport)}</div>
+              <div class="event-cat">${esc(ev.category)}</div>
+            </div>
+            <span class="event-type">${esc(ev.type)}</span>
+          </div>
+          <div class="podium-list">
+            ${renderWinnerRows(ev.gold, "🥇")}
+            ${renderWinnerRows(ev.silver, "🥈")}
+            ${renderWinnerRows(ev.bronze, "🥉")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderEvents();
+    });
+
+    document.getElementById("typeSelect").addEventListener("change", (e) => {
+      activeType = e.target.value;
+      renderEvents();
+    });
+
+    renderHouses();
+    renderMatrix();
+    renderPills();
+    renderEvents();
+  </script>
+</body>
+</html>
